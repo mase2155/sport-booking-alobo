@@ -149,5 +149,3 @@ Build production frontend: `cd frontend && npm run build`
 - Email: dev.hung.utc@gmail.com
 
 ---
-
-Đồ án liên quan: **Hà Thế Hưng (211211680)** — CNTT5 K62, GVHD: ThS. Đinh Công Tùng. Tài liệu báo cáo: `reportChap2.md`, `reportChap3.md`, `reportChap4.md`.
