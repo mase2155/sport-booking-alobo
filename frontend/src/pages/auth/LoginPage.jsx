@@ -94,19 +94,6 @@ export default function LoginPage() {
           </div>
         </div>
       </div>
-      <section className="auth-caption">
-        <div className="author">
-          <p>
-            Created by{' '}
-            <span>
-              Hung Mase |{' '}
-              <a href="https://www.facebook.com/hungmaseco2k5" target="_blank" rel="noreferrer">
-                FB: Lê Đình Hùng
-              </a>
-            </span>
-          </p>
-        </div>
-      </section>
     </div>
   );
 }

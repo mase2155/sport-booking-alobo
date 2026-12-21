@@ -23,10 +23,15 @@ httpClient.interceptors.response.use(
   (response) => response,
   async (error) => {
     const original = error.config;
-    if (!original || error.response?.status !== 401 || original._retry) {
-      return Promise.reject(error);
-    }
-    if (original.url?.includes('/auth/login') || original.url?.includes('/auth/register')) {
+    const url = original?.url ?? '';
+    const isAuthEndpoint =
+      url.includes('/auth/login') ||
+      url.includes('/auth/register') ||
+      url.includes('/auth/refresh') ||
+      url.includes('/auth/logout');
+    // Không gọi lại /auth/refresh khi chính request refresh trả 401.
+    // Nếu không loại trừ, interceptor chờ promise refresh của chính nó và /profile, /history kẹt ở "Đang tải".
+    if (!original || error.response?.status !== 401 || original._retry || isAuthEndpoint) {
       return Promise.reject(error);
     }
 

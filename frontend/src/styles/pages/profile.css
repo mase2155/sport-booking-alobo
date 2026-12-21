@@ -1,3 +1,8 @@
+.profile-page {
+  padding-top: var(--client-header-clearance, 10rem);
+  padding-bottom: 1rem;
+}
+
 .profile-page .profile-hero {
   background: linear-gradient(135deg, #2c2e53 0%, #3d4070 55%, #bd945f 100%);
   color: #fff;

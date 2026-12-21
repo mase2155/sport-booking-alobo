@@ -235,23 +235,3 @@ h3 {
 .info-company .connect-us .social a>img:hover {
     transform: translateY(-0.5rem);
 }
-
-#caption .author {
-    background: #fff;
-    text-align: center;
-    padding-top: 1rem;
-    font-size: 1rem;
-    color: #333;
-    font-family: 'Gotham Thin';
-    font-weight: bold;
-}
-
-#caption .author a {
-    text-decoration: none;
-}
-
-
-#caption .author span {
-    color: #fd7e14;
-
-}

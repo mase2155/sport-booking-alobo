@@ -69,7 +69,6 @@ export default function AdminDashboard() {
     <>
       <div className="content-header">
         <h1>Báo cáo hệ thống</h1>
-        <p className="breadcrumb-demo">Admin / Báo cáo hệ thống</p>
       </div>
       <div className="row g-3">
         <div className="col-md-4">
