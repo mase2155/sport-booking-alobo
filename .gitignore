@@ -1,6 +1,7 @@
 # Chỉ đưa lên GitHub: postman, docs, frontend, database, backend
 /*
 !/.gitignore
+!/README.md
 !/backend/
 !/frontend/
 !/database/
