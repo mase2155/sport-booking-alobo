@@ -6,7 +6,7 @@ const config = require('../src/config/env');
 const { sql, buildConfig, getPool, closePool, withTransaction } = require('../src/config/database');
 const { executeSqlScript } = require('../src/utils/sql');
 
-const MIGRATIONS_DIR = path.resolve(__dirname, '../../database/migrations');
+const MIGRATIONS_DIR = path.resolve(__dirname, '../../database_original/migrations');
 
 async function ensureDatabase() {
   const pool = await new sql.ConnectionPool(buildConfig('master')).connect();

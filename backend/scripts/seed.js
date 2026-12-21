@@ -7,7 +7,7 @@ const { executeSqlScript } = require('../src/utils/sql');
 const { hashPassword } = require('../src/utils/password');
 const { ROLES } = require('../src/constants/roles');
 
-const SEEDS_DIR = path.resolve(__dirname, '../../database/seeds');
+const SEEDS_DIR = path.resolve(__dirname, '../../database_original/seeds');
 
 async function runSqlSeeds(pool) {
   const files = fs

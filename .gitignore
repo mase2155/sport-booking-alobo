@@ -1,9 +1,18 @@
+# Chỉ đưa lên GitHub: postman, docs, frontend, database, backend
+/*
+!/.gitignore
+!/backend/
+!/frontend/
+!/database/
+!/docs/
+!/postman/
+
 # Dependencies
 node_modules/
 backend/node_modules/
 frontend/node_modules/
 
-# Environment & secrets 
+# Environment & secrets
 .env
 .env.local
 .env.*.local
@@ -31,9 +40,8 @@ backend/uploads/*
 coverage/
 .nyc_output/
 
-# Word / báo cáo (chỉ lưu local)
+# Word temp
 ~$*
-*.docx
 
 # OS
 .DS_Store
@@ -53,7 +61,7 @@ Desktop.ini
 # Vite
 frontend/.vite/
 
-# SQL Server 
+# SQL Server
 *.bak
 *.mdf
 *.ldf

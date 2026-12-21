@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { NavLink, Outlet, Link } from 'react-router-dom';
 import { ROUTES } from '../constants/routes';
-import { useAuth } from '../features/auth/AuthContext';
 import '../styles/admin.css';
 
 const adminBase = ROUTES.admin;
@@ -34,8 +33,6 @@ function SidebarLink({ to, label, icon }) {
 }
 
 export default function AdminLayout() {
-  const { user } = useAuth();
-
   useEffect(() => {
     const id = 'admin-font';
     if (document.getElementById(id)) return undefined;
@@ -84,13 +81,6 @@ export default function AdminLayout() {
           </div>
         </aside>
         <div className="content-wrapper">
-          <header className="main-header">
-            <span className="text-muted small">Quản trị hệ thống đặt sân</span>
-            <div className="d-flex align-items-center gap-2">
-              <i className="fa-solid fa-user-shield text-secondary" />
-              <span className="small">{user?.fullName || user?.email || 'Admin'}</span>
-            </div>
-          </header>
           <main className="content">
             <div className="content-crud">
               <Outlet />
