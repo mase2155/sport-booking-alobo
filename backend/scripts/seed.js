@@ -60,6 +60,12 @@ async function seedAdmin(pool) {
 }
 
 async function run() {
+  if (!fs.existsSync(SEEDS_DIR)) {
+    console.error('Máy clone không dùng lệnh này. Dữ liệu mẫu nằm trong database/SportBooking_SeedData.sql.');
+    process.exitCode = 1;
+    return;
+  }
+
   const pool = await getPool();
   await runSqlSeeds(pool);
   await seedAdmin(pool);

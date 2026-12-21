@@ -36,6 +36,12 @@ async function getAppliedMigrations() {
 }
 
 async function run() {
+  if (!fs.existsSync(MIGRATIONS_DIR)) {
+    console.error('Máy clone không dùng lệnh này. Hãy mở SSMS, chạy database/SportBooking_CreateTables.sql rồi database/SportBooking_SeedData.sql.');
+    process.exitCode = 1;
+    return;
+  }
+
   await ensureDatabase();
   await ensureMigrationTable();
 

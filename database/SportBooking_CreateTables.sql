@@ -1,11 +1,13 @@
 -- =============================================================================
 -- SportBooking_CreateTables.sql
--- Tạo database và toàn bộ bảng cần thiết cho website đặt sân thể thao.
--- Cách chạy: mở file này bằng SQL Server Management Studio (SSMS), rồi Execute.
--- Tên database khớp với DB_NAME=SportBooking trong backend/.env.example.
--- Script có thể chạy lại: bảng đã tồn tại sẽ được bỏ qua.
--- Sau khi tạo bảng, chạy tiếp SportBooking_SeedData.sql để nạp dữ liệu mẫu.
--- Tài khoản Admin không nằm trong file này; tạo bằng: cd backend && npm run db:seed
+-- Tạo database SportBooking, tài khoản kết nối API và toàn bộ bảng.
+-- Chạy file này trước, rồi chạy SportBooking_SeedData.sql.
+-- Có thể chạy lại: phần đã tồn tại sẽ được bỏ qua.
+--
+-- Tài khoản SQL khớp backend/.env.example:
+--   DB_USER=sportbooking_app
+--   DB_PASSWORD=HungMase@2005
+-- Nếu login này đã có trên máy, script không đổi mật khẩu.
 -- =============================================================================
 
 USE master;
@@ -234,5 +236,52 @@ IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'IX_PartnerItems_Active_S
     CREATE INDEX IX_PartnerItems_Active_Sort ON dbo.PartnerItems (IsActive, SortOrder, PartnerItemId);
 GO
 
-PRINT N'Hoàn tất: database SportBooking đã có đủ các bảng cần thiết.';
+USE master;
+GO
+
+IF NOT EXISTS (SELECT 1 FROM sys.server_principals WHERE name = N'sportbooking_app')
+BEGIN
+    CREATE LOGIN sportbooking_app
+        WITH PASSWORD = N'HungMase@2005',
+             CHECK_POLICY = ON,
+             CHECK_EXPIRATION = OFF;
+END
+GO
+
+USE SportBooking;
+GO
+
+IF SUSER_SID(N'sportbooking_app') IS NOT NULL
+   AND NOT EXISTS (
+        SELECT 1
+        FROM sys.database_principals
+        WHERE sid = SUSER_SID(N'sportbooking_app')
+   )
+BEGIN
+    CREATE USER sportbooking_app FOR LOGIN sportbooking_app;
+END
+GO
+
+DECLARE @dbUser SYSNAME = (
+    SELECT name
+    FROM sys.database_principals
+    WHERE sid = SUSER_SID(N'sportbooking_app')
+);
+
+IF @dbUser IS NOT NULL
+   AND NOT EXISTS (
+        SELECT 1
+        FROM sys.database_role_members rm
+        INNER JOIN sys.database_principals rolePrincipal ON rm.role_principal_id = rolePrincipal.principal_id
+        INNER JOIN sys.database_principals memberPrincipal ON rm.member_principal_id = memberPrincipal.principal_id
+        WHERE rolePrincipal.name = N'db_owner'
+          AND memberPrincipal.name = @dbUser
+   )
+BEGIN
+    DECLARE @sql NVARCHAR(400) = N'ALTER ROLE db_owner ADD MEMBER ' + QUOTENAME(@dbUser);
+    EXEC (@sql);
+END
+GO
+
+PRINT N'Hoàn tất: database SportBooking đã có đủ các bảng và tài khoản kết nối.';
 GO

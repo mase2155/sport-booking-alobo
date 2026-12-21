@@ -1,10 +1,12 @@
 -- =============================================================================
 -- SportBooking_SeedData.sql
 -- Nạp dữ liệu mẫu cho database SportBooking.
--- Chạy sau file SportBooking_CreateTables.sql.
--- Cách chạy: mở file này bằng SQL Server Management Studio (SSMS), rồi Execute.
--- Script có thể chạy lại: dữ liệu đã có sẽ không bị nhân đôi.
--- Tài khoản Admin không nằm trong file này; tạo bằng: cd backend && npm run db:seed
+-- Chạy sau SportBooking_CreateTables.sql.
+-- Có thể chạy lại: dữ liệu đã có sẽ không bị nhân đôi.
+--
+-- Tài khoản quản trị trên website, chỉ được tạo khi email chưa tồn tại:
+--   Email:    hathehung260923@gmail.com
+--   Mật khẩu: Admin@123456
 -- =============================================================================
 
 USE SportBooking;
@@ -171,16 +173,22 @@ VALUES (N'ALOBO Hub - Đa môn thể thao Thanh Xuân', N'/news/pickleball.png',
 GO
 
 -- -----------------------------------------------------------------------------
--- 3. Đồng bộ hồ sơ Admin nếu tài khoản đã được tạo từ seed.js
+-- 3. Tài khoản quản trị để đăng nhập khu /admin
+-- Mật khẩu Admin@123456 đã được băm bằng bcrypt, 12 vòng.
+-- Không ghi đè mật khẩu nếu email này đã có.
 -- -----------------------------------------------------------------------------
-UPDATE dbo.Users
-SET FullName = N'Hà Thế Hưng',
-    Phone = N'0818269203',
-    Email = N'hathehung260923@gmail.com',
-    UpdatedAt = SYSUTCDATETIME()
-WHERE UserId = (
-  SELECT TOP 1 UserId FROM dbo.Users WHERE Role = N'Admin' ORDER BY UserId
-);
+IF NOT EXISTS (SELECT 1 FROM dbo.Users WHERE Email = N'hathehung260923@gmail.com')
+BEGIN
+    INSERT INTO dbo.Users (FullName, Email, PasswordHash, Phone, Role, IsActive)
+    VALUES (
+        N'Hà Thế Hưng',
+        N'hathehung260923@gmail.com',
+        N'$2b$12$zP1.HL.t5ag0DhDolfHyeevqLycUBGGHKDbMLr/CL3cMVT2D4Qchi',
+        N'0818269203',
+        N'Admin',
+        1
+    );
+END
 GO
 
 PRINT N'Hoàn tất: đã nạp dữ liệu mẫu cho SportBooking.';
