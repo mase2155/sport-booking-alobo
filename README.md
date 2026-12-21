@@ -106,4 +106,4 @@ Không chạy `npm run db:migrate` hoặc `npm run db:seed` trên máy vừa clo
 
 ## Tác giả
 
-Hà Thế Hưng — [mase2155](https://github.com/mase2155)
+Lê Đình Hùng — [mase2155](https://github.com/mase2155)
